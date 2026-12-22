@@ -67,7 +67,7 @@ per_100g(dish) = sum(ingredient.per_100g * raw_grams / 100 for each ingredient) 
 
 `cooked_weight_g` captures water absorbed or boiled off. If any ingredient lacks a nutrient, the dish's value for that nutrient is flagged incomplete with the missing ingredients listed.
 
-Cooking losses are not applied in v1. That is a fair simplification for energy, protein, carbohydrate, fat and fibre, which change little on cooking compared with recipe variation. It is not fair for heat-sensitive vitamins (folate, vitamin C, B vitamins), so dish values for those are labelled "raw-ingredient totals" in every response. USDA's nutrient retention factors are the planned fix.
+Cooking losses are not applied. That is a fair simplification for energy, protein, carbohydrate, fat and fibre, which change little on cooking compared with recipe variation. It is not fair for heat-sensitive vitamins (folate, vitamin C, B vitamins), so dish values for those are labelled "raw-ingredient totals" in every response. USDA's nutrient retention factors are the planned fix.
 
 Glycemic load per serving:
 
@@ -125,7 +125,7 @@ Because `grounding` uses the bundled data as ground truth, it measures whether t
 
 ## Deployment
 
-- **v1:** local stdio. Users run it with `uvx` or from a clone, and their MCP client starts it.
+- **Now:** local stdio. Users run it with `uvx` or from a clone, and their MCP client starts it.
 - **Docker:** a slim image that runs the stdio server (`docker run -i`), built in CI.
 - **Later:** streamable HTTP on Hugging Face Spaces with token auth and rate limits. SDK 2.x serves the 2026-07-28 protocol without sessions, so any worker can answer any request.
 
