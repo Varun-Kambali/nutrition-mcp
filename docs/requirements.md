@@ -1,6 +1,6 @@
 # Requirements
 
-Status: done for v1, 2026-10-21. Every MVP box is ticked. The reasoning behind the project is in [case-study.md](case-study.md); the design is in [architecture.md](architecture.md).
+Status: done, 2026-10-21. Every MVP box is ticked. The reasoning behind the project is in [case-study.md](case-study.md); the design is in [architecture.md](architecture.md).
 
 ## Problem
 
@@ -15,7 +15,7 @@ AI assistants answer nutrition questions about Indian food from memory. The numb
 
 ## Definition of done
 
-v1 is done when a person could rely on it: every MVP box below is ticked, it installs and runs from a fresh clone by following the README, the tests and evaluations pass in CI, and nothing breaks on the basic paths (bad input, missing foods, unknown units). Progress is tracked against the milestones, not dates.
+The project is done when a person could rely on it: every MVP box below is ticked, it installs and runs from a fresh clone by following the README, the tests and evaluations pass in CI, and nothing breaks on the basic paths (bad input, missing foods, unknown units). Progress is tracked against the milestones, not dates.
 
 ## MVP features
 
@@ -37,7 +37,7 @@ Every food carries the same nutrient set, per 100 g, each in one declared unit:
 - [x] **Ingredients.** About 60 raw ingredients common in Indian cooking, from USDA FoodData Central (public domain) first and CoFID 2021 (Open Government Licence v3.0) where USDA lacks the ingredient or only has a poor match. Each row has its source, the source record ID and the license, plus Indian and English names and common spelling variants. Every source match is reviewed by hand, because search results are sometimes wrong (USDA's top hit for "bottle gourd" is towel gourd).
 - [x] **Gaps.** An ingredient missing from both sources (jaggery, ragi and poha at kickoff) is left out until an openly licensed source is found. A dish that needs it as a core ingredient is dropped or replaced with another dish. A dish that uses only a small, optional amount may leave it out, and the dish's assumptions say so. Never invent a value.
 - [x] **Dishes.** About 40 dishes, 10 per region (`north`, `south`, `east`, `west`; the Northeast is tagged `east` for now). Pan-India dishes carry all four tags. Each dish lists raw ingredient grams, cooked weight, servings, a diet tag (`veg`, `egg`, `non_veg`, `vegan`), region tags, household measures in grams, and an assumptions note that states at least the oil or ghee per serving. Each recipe is reviewed by hand before it ships.
-- [x] **Computed dish nutrition.** At load time, a dish's per-100 g values are the sum of its ingredients' nutrients divided by its cooked weight. No dish value is entered by hand. Cooking losses are not applied in v1, and the output says so for micronutrients.
+- [x] **Computed dish nutrition.** At load time, a dish's per-100 g values are the sum of its ingredients' nutrients divided by its cooked weight. No dish value is entered by hand. Cooking losses are not applied, and the output says so for micronutrients.
 - [x] **Glycemic index and load.** A dish or ingredient gets a GI value only when the CC BY 4.0 compendium of GI values for non-Western foods (Henry et al., 2021) lists the same food with a similar preparation. The match records the compendium's food name and table. Glycemic load per serving is computed as GI × available carbohydrate per serving ÷ 100. With no match, GI and GL are missing, never estimated.
 - [x] **Household measures.** katori, piece, roti, tbsp, tsp, cup and glass, with grams per food. A default katori of 150 g is defined once in config and can be overridden per dish.
 - [x] **Sources resource.** One MCP resource lists every loaded dataset: name, version, URL, license, retrieval date and the attribution text the license asks for.
@@ -57,7 +57,7 @@ All tools are read-only, return structured output from Pydantic models, and are 
 ### Transport and packaging
 
 - [x] stdio transport, working in Claude Desktop and Claude Code, with copy-paste config in the README.
-- [x] Runs from a clone with `uv`, and straight from GitHub with `uvx --from git+https://github.com/Varun-Kambali/nutrition-mcp nutrition-mcp`. No PyPI release is needed for v1.
+- [x] Runs from a clone with `uv`, and straight from GitHub with `uvx --from git+https://github.com/Varun-Kambali/nutrition-mcp nutrition-mcp`. No PyPI release is needed.
 - [x] Logs are structured JSON on stderr, because stdout carries the protocol.
 
 ### Quality
@@ -80,7 +80,7 @@ All tools are read-only, return structured output from Pydantic models, and are 
 - [x] The case study, kept current. An ADR for each decision.
 - [x] `portfolio.json` and the `portfolio` repo topic.
 
-## Non-goals for v1
+## Non-goals
 
 - Health profiles, conditions, diagnosed deficiencies, reference intakes and condition-aware planning. These belong to the planner agent.
 - Meal planning, recommendations or remembering a user.
@@ -91,7 +91,7 @@ All tools are read-only, return structured output from Pydantic models, and are 
 - A PyPI release or an MCP Registry listing.
 - Targets for anyone under 18.
 
-## Anti-goals: v1 fails if any of these happen, even if it runs
+## Anti-goals: the project fails if any of these happen, even if it runs
 
 - A number goes out with no source or no stated portion.
 - A missing nutrient value is reported as zero.

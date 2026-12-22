@@ -206,7 +206,7 @@ Two evaluations, kept apart because one checks the data and the other checks a m
 
 ## Deployment
 
-The server runs on the user's machine: the MCP client starts it and talks to it over stdio, so there is nothing to host and no demo endpoint. A remote server with authentication, rate limits and a spend cap is outside v1 ([requirements](docs/requirements.md#non-goals-for-v1)).
+The server runs on the user's machine: the MCP client starts it and talks to it over stdio, so there is nothing to host and no demo endpoint. A remote server with authentication, rate limits and a spend cap is out of scope ([requirements](docs/requirements.md#non-goals)).
 
 To run it in a container, build the image with `docker build -t nutrition-mcp .` in a clone, then give the client `docker` as the command and `["run", "-i", "--rm", "nutrition-mcp"]` as the arguments.
 

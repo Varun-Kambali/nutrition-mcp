@@ -24,7 +24,7 @@ The moment above is mine. I wanted help planning meals around ingredients I can 
 
 nutrition-mcp is an open-source [Model Context Protocol](https://modelcontextprotocol.io) server. Any MCP client (Claude Desktop, Claude Code, Cursor, or an agent built with LangGraph) can call it to get the nutrition of Indian dishes and ingredients for any amount, in grams or household measures. Every answer states its source and the portion it assumed.
 
-In scope for v1:
+In scope:
 
 - **Ingredients** from USDA FoodData Central (public domain) and the UK's CoFID 2021 (Open Government Licence), which fills Indian gaps such as paneer, methi leaves, curry leaves and split dals. Each has its Indian and English names.
 - **About 40 dishes,** 10 each from North, South, East and West India, written as standard recipes. Their nutrition is calculated from the ingredient rows, never typed in.
@@ -33,11 +33,11 @@ In scope for v1:
 - **Five tools:** search, nutrition for an amount, meal totals, ranking foods by any nutrient (for example iron per 100 kcal, or the lowest glycemic load), and daily calorie and protein targets.
 - **Two evaluations:** data accuracy against independent references, and the change in a model's accuracy when it uses the tools.
 
-Out of scope for v1, and why:
+Out of scope, and why:
 
 - **The person.** Health conditions, diagnosed deficiencies, goals and preferences, and meal plans that target them, belong to an agent that calls this server. A planner agent built on top of it is my next project.
-- **Packaged foods and live regional prices.** Open Food Facts and the government's Agmarknet mandi prices both have usable licenses, so they are planned extensions rather than v1 work.
-- **A hosted public endpoint.** v1 runs on the user's machine over stdio.
+- **Packaged foods and live regional prices.** Open Food Facts and the government's Agmarknet mandi prices both have usable licenses, so they are planned extensions rather than part of the first release.
+- **A hosted public endpoint.** The server runs on the user's machine over stdio.
 - **Medical advice.** The server never infers a condition or a deficiency, never suggests medicines or insulin doses, and labels its targets as estimates from a named formula.
 
 ## Who and where: users and fit
@@ -96,7 +96,7 @@ The 0.0 is by construction. The golden answers are the server's own totals, so i
 - **Energy is on two bases.** USDA counts fibre as carbohydrate when it computes kcal, and CoFID gives fibre no energy. For the USDA pulses that fibre is 11% to 25% of their kcal, so a dish built from USDA pulses or atta reads high next to a CoFID reference dish even when the recipe is right. The data-accuracy results list the sources behind each side of a comparison, so the energy basis of each can be read off.
 - **Split dals have no fibre value.** Toor, moong, urad and chana dal come from CoFID records that report no fibre, so every dish made with them reports fibre as incomplete until a source with fibre for split dals is found.
 - **Some ingredients have no open source.** Jaggery, ragi and poha have no record in USDA or CoFID. A dish that needs one of them as a core ingredient is dropped or replaced with another dish. A dish that uses only a small, optional amount, such as the jaggery in bisi bele bath, leaves it out and says so in its assumptions.
-- **Micronutrients are rougher than macronutrients.** They vary with variety, soil and storage, and heat destroys much of the folate, vitamin C and B vitamins. In v1, dish micronutrients are totals of the raw ingredients, and they are labelled that way.
+- **Micronutrients are rougher than macronutrients.** They vary with variety, soil and storage, and heat destroys much of the folate, vitamin C and B vitamins. For now, dish micronutrients are totals of the raw ingredients, and they are labelled that way.
 - **What the body absorbs is not what is on paper.** Iron from plants is absorbed far less than iron from meat, and tea with a meal reduces it further. The server can say which foods are good sources; it can't measure absorption.
 - **Glycemic index values are averages from small studies,** and they shift with how a food is cooked and what it is eaten with.
 - **Most dishes have no glycemic index.** The compendium has no row for any dal, curry or sabzi eaten on its own (they appear only inside mixed meals, such as flatbread with dhal curry), so only 7 of the 41 dishes carry a GI, and a meal that includes any other dish can only have a partial glycemic load. Three of the seven values come from one Kerala study. A dish the compendium doesn't name never borrows a similar dish's value, so ven pongal stays without khichdi's GI. Rows measured against white bread instead of glucose are left out, because the paper gives no factor to convert them; one of them is a rice dosa tested in India.
